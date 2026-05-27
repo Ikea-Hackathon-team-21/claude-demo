@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IKEA — Find your sofa style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ikea-blue: #0058A8;
+    --ikea-blue-dark: #003E72;
+    --ikea-yellow: #FFDA1A;
+    --ikea-yellow-dark: #FFC220;
+    --ink: #111111;
+    --ink-soft: #484848;
+    --line: #DFDFDF;
+    --bg: #FFFFFF;
+    --bg-soft: #F5F5F5;
+    --bg-warm: #FAF7F2;
+    --green: #0A8A0A;
+    --red: #CC0008;
+    --radius: 4px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Noto Sans', -apple-system, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  body { overflow-x: hidden; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--ikea-blue);
+    outline-offset: 2px;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ============ TOP UTILITY BAR ============ */
+  .utility-bar {
+    background: var(--bg-soft);
+    font-size: 12px;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .utility-bar .left, .utility-bar .right { display: flex; gap: 18px; align-items: center; }
+  .utility-bar a:hover { text-decoration: underline; }
+
+  /* ============ MAIN NAV ============ */
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    background: var(--ikea-blue);
+    color: var(--ikea-yellow);
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+    padding: 10px 14px;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .search-wrap {
+    flex: 1;
+    max-width: 720px;
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    padding: 14px 18px 14px 48px;
+    background: var(--bg-soft);
+    border: 1px solid transparent;
+    border-radius: 50px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: white;
+  }
+  .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-soft);
+  }
+  .nav-icons { display: flex; gap: 4px; align-items: center; }
+  .nav-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    font-size: 11px;
+    color: var(--ink);
+    min-width: 60px;
+  }
+  .nav-icon:hover { background: var(--bg-soft); }
+  .nav-icon svg { width: 22px; height: 22px; }
+
+  /* ============ CATEGORY STRIP ============ */
+  .category-strip {
+    display: flex;
+    gap: 4px;
+    padding: 8px 20px;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    background: white;
+  }
+  .cat-pill {
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--ink);
+    transition: background 0.15s;
+  }
+  .cat-pill:hover { background: var(--bg-soft); }
+  .cat-pill.active { background: var(--ink); color: white; }
+  .cat-pill.new {
+    background: var(--ikea-yellow);
+    font-weight: 700;
+    position: relative;
+  }
+  .cat-pill.new::before {
+    content: '✦';
+    margin-right: 6px;
+  }
+
+  /* ============ SCREEN MANAGER ============ */
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ LANDING PAGE ============ */
+  .hero {
+    position: relative;
+    background: var(--bg-warm);
+    min-height: 520px;
+    overflow: hidden;
+    padding: 0 24px;
+  }
+  .hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 0;
+  }
+  .hero-left h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .hero-left h1 .scribble {
+    position: relative;
+    display: inline-block;
+  }
+  .hero-left h1 .scribble::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: -4px;
+    right: -4px;
+    height: 14px;
+    background: var(--ikea-yellow);
+    z-index: -1;
+    border-radius: 4px;
+    transform: rotate(-1deg);
+  }
+  .hero-left p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .quiz-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--ink);
+    color: white;
+    padding: 18px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .quiz-cta:hover {
+    background: var(--ikea-blue);
+    transform: translateX(4px);
+  }
+  .quiz-cta svg { width: 22px; height: 22px; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .hero-tag .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 420px;
+  }
+  .hero-sofa-card {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+  }
+  .hero-floating-tag {
+    position: absolute;
+    background: var(--ikea-yellow);
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+  }
+  .hero-floating-tag.tl { top: 30px; left: -10px; transform: rotate(-3deg); }
+  .hero-floating-tag.br { bottom: 40px; right: -10px; transform: rotate(2deg); }
+  .hero-floating-tag .small { font-size: 11px; font-weight: 500; display: block; }
+
+  /* ============ INSPIRATION STRIP ============ */
+  .inspo-strip {
+    padding: 60px 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+  .inspo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .inspo-card {
+    background: var(--bg-soft);
+    border-radius: 6px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+    position: relative;
+  }
+  .inspo-card:hover { transform: translateY(-4px); }
+  .inspo-card-img {
+    aspect-ratio: 4/3;
+    background: var(--bg-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .inspo-card-info { padding: 16px; }
+  .inspo-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .inspo-card p { font-size: 13px; color: var(--ink-soft); }
+
+  /* ============ QUIZ SCREEN ============ */
+  .quiz-wrap {
+    min-height: calc(100vh - 180px);
+    background: var(--bg-warm);
+    padding: 40px 24px;
+  }
+  .quiz-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .progress-dot {
+    width: 32px;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .progress-dot.done { background: var(--ikea-blue); }
+  .progress-dot.current { background: var(--ink); }
+  .quiz-count {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .quiz-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .quiz-back:hover { color: var(--ink); }
+  .quiz-question {
+    background: white;
+    border-radius: 12px;
+    padding: 48px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  }
+  .quiz-eyebrow {
+    display: inline-block;
+    background: var(--bg-warm);
+    color: var(--ikea-blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .quiz-q-text {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .quiz-q-sub {
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+  .quiz-why {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    padding: 6px 10px;
+    background: var(--bg-soft);
+    border-radius: 50px;
+  }
+  .quiz-why svg { width: 14px; height: 14px; }
+
+  /* Text/icon options grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .options-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .options-grid.four { grid-template-columns: repeat(2, 1fr); }
+  .option-card {
+    background: var(--bg-soft);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 24px;
+    text-align: left;
+    transition: all 0.15s;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    font-family: inherit;
+    width: 100%;
+  }
+  .option-card:hover {
+    background: white;
+    border-color: var(--ink);
+  }
+  .option-card.selected {
+    background: white;
+    border-color: var(--ikea-blue);
+    box-shadow: 0 4px 16px rgba(0, 88, 168, 0.12);
+  }
+  .option-icon {
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .option-card.selected .option-icon { background: var(--ikea-yellow); }
+  .option-text-block { flex: 1; }
+  .option-title { font-weight: 600; font-size: 16px; margin-bottom: 2px; }
+  .option-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.4; }
+
+  /* Visual sofa style options */
+  .visual-options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .visual-option {
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    width: 100%;
+  }
+  .visual-option:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+  .visual-option.selected {
+    border-color: var(--ikea-blue);
+    box-shadow: 0 8px 24px rgba(0, 88, 168, 0.15);
+  }
+  .visual-option-img {
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .visual-option-info {
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .visual-option-info h4 { font-size: 15px; font-weight: 600; }
+  .visual-option-info p { font-size: 12px; color: var(--ink-soft); }
+  .visual-option .check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: white;
+  }
+  .visual-option.selected .check {
+    background: var(--ikea-blue);
+    border-color: var(--ikea-blue);
+    color: white;
+  }
+  .visual-option .check svg { display: none; width: 14px; height: 14px; }
+  .visual-option.selected .check svg { display: block; }
+
+  /* Color palette options */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .palette-card {
+    background: var(--bg-soft);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    width: 100%;
+  }
+  .palette-card:hover { border-color: var(--ink); background: white; }
+  .palette-card.selected {
+    background: white;
+    border-color: var(--ikea-blue);
+    box-shadow: 0 4px 16px rgba(0, 88, 168, 0.12);
+  }
+  .palette-swatches {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .swatch {
+    flex: 1;
+    height: 48px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .palette-title { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .palette-desc { font-size: 12px; color: var(--ink-soft); }
+
+  /* Quiz actions */
+  .quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
+    gap: 12px;
+  }
+  .btn {
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary { background: var(--ink); color: white; }
+  .btn-primary:hover { background: var(--ikea-blue); }
+  .btn-primary:disabled {
+    background: var(--line);
+    color: var(--ink-soft);
+    cursor: not-allowed;
+  }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--bg-soft); }
+
+  /* ============ RESULT REVEAL ============ */
+  .reveal-wrap {
+    background: var(--bg-warm);
+    padding: 40px 24px 60px;
+    min-height: calc(100vh - 180px);
+  }
+  .reveal-inner { max-width: 1000px; margin: 0 auto; }
+  .reveal-loading {
+    text-align: center;
+    padding: 80px 0;
+  }
+  .reveal-loading .spinner {
+    width: 56px;
+    height: 56px;
+    border: 4px solid var(--line);
+    border-top-color: var(--ikea-blue);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+    margin: 0 auto 24px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .reveal-loading-msg {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .reveal-loading-sub {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .reveal-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+  }
+  .reveal-banner {
+    background: var(--ikea-blue);
+    color: white;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .reveal-banner::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 300px;
+    height: 300px;
+    background: var(--ikea-yellow);
+    opacity: 0.15;
+    border-radius: 50%;
+  }
+  .reveal-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .reveal-title {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .reveal-title .accent { color: var(--ikea-yellow); }
+  .reveal-tagline {
+    font-size: 18px;
+    opacity: 0.92;
+    max-width: 600px;
+    line-height: 1.4;
+    position: relative;
+    z-index: 1;
+  }
+  .reveal-body { padding: 36px 48px; }
+  .reveal-traits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .trait { text-align: center; }
+  .trait-icon { font-size: 28px; margin-bottom: 8px; }
+  .trait-label { font-size: 12px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .trait-value { font-weight: 600; font-size: 15px; }
+  .reveal-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  /* ============ FOR YOU PAGE ============ */
+  .foryou-wrap {
+    padding: 32px 24px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .foryou-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .foryou-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .foryou-header h2 .accent {
+    background: var(--ikea-yellow);
+    padding: 0 8px;
+    border-radius: 3px;
+  }
+  .foryou-header p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+    align-items: center;
+  }
+  .filter-bar .filter-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-right: 4px;
+  }
+  .filter-chip {
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .filter-chip:hover { border-color: var(--ink); }
+  .filter-chip.active {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .compare-toggle {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .product-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+  .product-card.selected-compare {
+    border-color: var(--ikea-blue);
+    box-shadow: 0 4px 16px rgba(0, 88, 168, 0.15);
+  }
+  .product-img {
+    aspect-ratio: 4/3;
+    background: var(--bg-warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .match-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--ikea-blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .match-badge.top { background: var(--ink); }
+  .heart-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .heart-btn svg { width: 18px; height: 18px; }
+  .heart-btn.active svg { fill: var(--red); stroke: var(--red); }
+  .compare-check {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    display: none;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid white;
+  }
+  body.compare-mode .compare-check { display: inline-flex; }
+  .product-card.selected-compare .compare-check {
+    background: var(--ikea-blue);
+    color: white;
+    border-color: var(--ikea-blue);
+  }
+  .product-info {
+    padding: 16px;
+    position: relative;
+  }
+  .price-tag {
+    background: var(--ikea-yellow);
+    display: inline-block;
+    padding: 6px 12px;
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .price-tag .currency { font-size: 12px; vertical-align: top; margin-right: 2px; }
+  .price-old { color: var(--ink-soft); text-decoration: line-through; font-size: 13px; margin-left: 6px; }
+  .product-name { font-weight: 700; font-size: 18px; margin-bottom: 4px; letter-spacing: 0.02em; }
+  .product-desc { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; line-height: 1.4; }
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .stars { color: var(--ikea-yellow-dark); letter-spacing: 1px; }
+  .why-pill {
+    background: var(--bg-warm);
+    border-left: 3px solid var(--ikea-blue);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.4;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 12px;
+  }
+  .why-pill strong { color: var(--ikea-blue); }
+  .product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .store-link {
+    color: var(--ikea-blue);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .store-link:hover { text-decoration: underline; }
+
+  /* ============ COMPARE TRAY ============ */
+  .compare-tray {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    color: white;
+    padding: 16px 24px;
+    transform: translateY(100%);
+    transition: transform 0.3s;
+    z-index: 200;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.2);
+  }
+  .compare-tray.show { transform: translateY(0); }
+  .compare-tray-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .compare-tray-count {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .compare-slots {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+  }
+  .compare-slot {
+    background: rgba(255,255,255,0.08);
+    border: 1px dashed rgba(255,255,255,0.3);
+    border-radius: 4px;
+    height: 48px;
+    flex: 1;
+    max-width: 140px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+  }
+  .compare-slot.filled {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+  }
+  .btn-compare {
+    background: var(--ikea-yellow);
+    color: var(--ink);
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .btn-compare:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ============ COMPARE MODAL ============ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.show { display: flex; animation: fadeIn 0.2s; }
+  .modal {
+    background: white;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 1100px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+  .modal-close:hover { background: var(--line); }
+  .modal-header {
+    padding: 32px 32px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-header h3 { font-size: 24px; font-weight: 700; }
+  .modal-header p { color: var(--ink-soft); font-size: 14px; margin-top: 4px; }
+  .compare-table {
+    padding: 24px 32px 32px;
+    display: grid;
+    gap: 0;
+  }
+  .compare-row {
+    display: grid;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    gap: 16px;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row .label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .compare-row .value { font-size: 14px; }
+  .compare-row.head .value { padding: 8px; }
+  .compare-img-wrap {
+    aspect-ratio: 1;
+    background: var(--bg-warm);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .check-icon { color: var(--green); font-weight: 700; }
+  .x-icon { color: var(--red); font-weight: 700; }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    background: var(--ikea-blue);
+    color: white;
+    padding: 40px 24px 24px;
+    margin-top: 40px;
+  }
+  .footer-inner { max-width: 1400px; margin: 0 auto; }
+  .footer h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .footer-cols ul { list-style: none; }
+  .footer-cols li { font-size: 13px; padding: 4px 0; opacity: 0.9; }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    font-size: 12px;
+    opacity: 0.8;
+  }
+
+  /* ============ ROOM MATCH TEASER ============ */
+  .room-match-card {
+    background: linear-gradient(135deg, var(--ikea-blue) 0%, var(--ikea-blue-dark) 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px;
+    margin: 40px 0;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .room-match-card::before {
+    content: '';
+    position: absolute;
+    right: -50px;
+    bottom: -50px;
+    width: 200px;
+    height: 200px;
+    background: var(--ikea-yellow);
+    opacity: 0.15;
+    border-radius: 50%;
+  }
+  .room-match-card .badge-soon {
+    display: inline-block;
+    background: var(--ikea-yellow);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .room-match-card h3 { font-size: 28px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .room-match-card p { opacity: 0.95; line-height: 1.5; margin-bottom: 20px; max-width: 460px; }
+  .room-match-card .btn-secondary {
+    background: white;
+    color: var(--ink);
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .room-match-viz {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 280px;
+    margin-left: auto;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; padding: 32px 0; }
+    .inspo-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-cols { grid-template-columns: repeat(2, 1fr); }
+    .options-grid.three { grid-template-columns: 1fr; }
+    .reveal-title { font-size: 36px; }
+    .reveal-body, .reveal-banner { padding: 24px; }
+    .quiz-question { padding: 28px; }
+    .quiz-q-text { font-size: 24px; }
+    .room-match-card { grid-template-columns: 1fr; }
+    .room-match-viz { max-width: 220px; margin: 0 auto; }
+  }
+  @media (max-width: 600px) {
+    .nav-icons .nav-icon span { display: none; }
+    .nav-icon { min-width: auto; }
+    .inspo-grid { grid-template-columns: 1fr 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .visual-options-grid { grid-template-columns: 1fr; }
+    .palette-grid { grid-template-columns: 1fr; }
+    .reveal-traits { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ ACCESSIBILITY HELPERS ============ */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP UTILITY BAR ============ -->
+<div class="utility-bar" role="banner">
+  <div class="left">
+    <a href="#">Hej! Welcome to IKEA</a>
+  </div>
+  <div class="right">
+    <a href="#">Stores</a>
+    <a href="#">IKEA Family</a>
+    <a href="#">Customer service</a>
+    <a href="#">🇸🇪 SE / EN</a>
+  </div>
+</div>
+
+<!-- ============ MAIN NAVIGATION ============ -->
+<nav class="main-nav" aria-label="Main navigation">
+  <a href="#" class="logo" aria-label="IKEA Home">IKEA</a>
+  <div class="search-wrap">
+    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="search" class="search-input" placeholder="What are you looking for?" aria-label="Search products">
+  </div>
+  <div class="nav-icons">
+    <a href="#" class="nav-icon" aria-label="Account">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+      <span>Hej!</span>
+    </a>
+    <a href="#" class="nav-icon" aria-label="Favourites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Favourites</span>
+    </a>
+    <a href="#" class="nav-icon" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Cart</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ============ CATEGORY STRIP ============ -->
+<div class="category-strip" role="navigation" aria-label="Product categories">
+  <a href="#" class="cat-pill">Products</a>
+  <a href="#" class="cat-pill">Rooms</a>
+  <a href="#" class="cat-pill">Inspiration</a>
+  <a href="#" class="cat-pill new" data-action="start-quiz">Find your sofa style</a>
+  <a href="#" class="cat-pill">Deals</a>
+  <a href="#" class="cat-pill">IKEA Family</a>
+  <a href="#" class="cat-pill">Sustainability</a>
+  <a href="#" class="cat-pill">Design services</a>
+</div>
+
+<!-- ============ SCREEN: LANDING ============ -->
+<main id="screen-landing" class="screen active">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <span class="hero-tag"><span class="dot"></span>New — AI-powered</span>
+        <h1>Not sure where to start?<br/>Let's find your <span class="scribble">sofa style</span>.</h1>
+        <p>A quick, playful quiz to match you with sofas that fit your taste, your space, and your everyday life. Inspired by the home visits our designers do — now in your pocket.</p>
+        <button class="quiz-cta" data-action="start-quiz">
+          Take the sofa style quiz
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="hero-right">
+        <div class="hero-sofa-card">
+          <div class="hero-floating-tag tl">
+            <span class="small">For you</span>
+            6 sofas matched
+          </div>
+          <div class="hero-floating-tag br">
+            <span class="small">From</span>
+            <span class="currency">SEK</span> 2,495
+          </div>
+          <!-- Hero illustration -->
+          <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
+            <defs>
+              <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#F7F1E8"/>
+                <stop offset="1" stop-color="#E8DDC8"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="280" fill="url(#wall)"/>
+            <!-- floor -->
+            <rect y="210" width="400" height="70" fill="#D9C8AC"/>
+            <!-- frame on wall -->
+            <rect x="60" y="35" width="60" height="80" fill="white" stroke="#B5A88E" stroke-width="2"/>
+            <rect x="70" y="45" width="40" height="60" fill="#4A6B5C"/>
+            <!-- plant -->
+            <rect x="320" y="155" width="40" height="55" fill="#B85B3A"/>
+            <path d="M340 155 Q330 110 320 90 M340 155 Q350 110 360 90 M340 155 Q335 100 340 70 M340 155 Q345 100 345 70" stroke="#3D5F3D" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="325" cy="92" rx="8" ry="14" fill="#3D5F3D" transform="rotate(-20 325 92)"/>
+            <ellipse cx="355" cy="92" rx="8" ry="14" fill="#3D5F3D" transform="rotate(20 355 92)"/>
+            <ellipse cx="338" cy="73" rx="7" ry="12" fill="#4A7A4A"/>
+            <ellipse cx="346" cy="73" rx="7" ry="12" fill="#4A7A4A"/>
+            <!-- Sofa -->
+            <!-- backrest -->
+            <rect x="80" y="125" width="220" height="65" rx="8" fill="#C9B89E"/>
+            <!-- seat base -->
+            <rect x="80" y="175" width="220" height="50" rx="6" fill="#B8A380"/>
+            <!-- cushions on backrest -->
+            <rect x="92" y="135" width="60" height="50" rx="5" fill="#DDD0BB"/>
+            <rect x="158" y="135" width="60" height="50" rx="5" fill="#DDD0BB"/>
+            <rect x="224" y="135" width="64" height="50" rx="5" fill="#DDD0BB"/>
+            <!-- arms -->
+            <rect x="76" y="130" width="14" height="95" rx="4" fill="#A89376"/>
+            <rect x="290" y="130" width="14" height="95" rx="4" fill="#A89376"/>
+            <!-- legs -->
+            <rect x="86" y="220" width="6" height="14" fill="#3D2817"/>
+            <rect x="290" y="220" width="6" height="14" fill="#3D2817"/>
+            <!-- pillow -->
+            <rect x="100" y="148" width="32" height="32" rx="4" fill="#0058A8" transform="rotate(-6 116 164)"/>
+            <rect x="245" y="146" width="30" height="30" rx="4" fill="#FFDA1A" transform="rotate(5 260 161)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inspo-strip">
+    <h2 class="section-title">Inspiration that fits you</h2>
+    <p class="section-sub">From the IKEA showroom into your screen — discover rooms designed around real lives.</p>
+    <div class="inspo-grid">
+      <div class="inspo-card">
+        <div class="inspo-card-img" id="inspo-1"></div>
+        <div class="inspo-card-info">
+          <h3>The small-space lounge</h3>
+          <p>Studio apartment, big personality</p>
+        </div>
+      </div>
+      <div class="inspo-card">
+        <div class="inspo-card-img" id="inspo-2"></div>
+        <div class="inspo-card-info">
+          <h3>Family movie nights</h3>
+          <p>Soft, durable, kid-approved</p>
+        </div>
+      </div>
+      <div class="inspo-card">
+        <div class="inspo-card-img" id="inspo-3"></div>
+        <div class="inspo-card-info">
+          <h3>Work-from-home corner</h3>
+          <p>A sofa that doubles as a desk break</p>
+        </div>
+      </div>
+      <div class="inspo-card">
+        <div class="inspo-card-img" id="inspo-4"></div>
+        <div class="inspo-card-info">
+          <h3>Sunday hosting</h3>
+          <p>Room for everyone — and the snacks</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROOM MATCH TEASER -->
+    <div class="room-match-card">
+      <div>
+        <span class="badge-soon">✦ Also new</span>
+        <h3>Snap your room. See what fits.</h3>
+        <p>Upload a photo of your living room. Our AI matches sofas that fit your style and your exact dimensions — no measuring tape needed.</p>
+        <button class="btn-secondary">
+          Try Room Match
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="room-match-viz">
+        <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <!-- phone frame -->
+          <rect x="60" y="20" width="160" height="240" rx="22" fill="#fff" stroke="#FFDA1A" stroke-width="3"/>
+          <rect x="72" y="40" width="136" height="200" rx="8" fill="#F7F1E8"/>
+          <!-- room photo inside phone -->
+          <rect x="72" y="120" width="136" height="120" rx="0" fill="#D9C8AC"/>
+          <!-- mini sofa inside phone -->
+          <rect x="92" y="155" width="96" height="38" rx="4" fill="#A89376"/>
+          <rect x="92" y="175" width="96" height="22" rx="3" fill="#8A7558"/>
+          <!-- scan grid overlay -->
+          <rect x="72" y="40" width="136" height="200" fill="none" stroke="#FFDA1A" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+          <line x1="72" y1="140" x2="208" y2="140" stroke="#FFDA1A" stroke-width="1.5" opacity="0.5"/>
+          <line x1="140" y1="40" x2="140" y2="240" stroke="#FFDA1A" stroke-width="1.5" opacity="0.5"/>
+          <!-- corner brackets -->
+          <path d="M82 50 L82 60 M82 50 L92 50" stroke="#FFDA1A" stroke-width="3" fill="none"/>
+          <path d="M198 50 L198 60 M198 50 L188 50" stroke="#FFDA1A" stroke-width="3" fill="none"/>
+          <path d="M82 230 L82 220 M82 230 L92 230" stroke="#FFDA1A" stroke-width="3" fill="none"/>
+          <path d="M198 230 L198 220 M198 230 L188 230" stroke="#FFDA1A" stroke-width="3" fill="none"/>
+          <!-- floating match tags -->
+          <g transform="translate(15 75)">
+            <rect width="60" height="22" rx="11" fill="#FFDA1A"/>
+            <text x="30" y="15" font-size="10" font-weight="700" text-anchor="middle" fill="#111">98% FIT</text>
+          </g>
+          <g transform="translate(210 180)">
+            <rect width="55" height="22" rx="11" fill="#fff"/>
+            <text x="27" y="15" font-size="9" font-weight="600" text-anchor="middle" fill="#111">2.4m wide</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SCREEN: QUIZ ============ -->
+<main id="screen-quiz" class="screen" aria-label="Style quiz">
+  <div class="quiz-wrap">
+    <div class="quiz-inner">
+      <div class="quiz-header">
+        <button class="quiz-back" data-action="quiz-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Back
+        </button>
+        <div class="quiz-progress" id="quiz-progress" role="progressbar" aria-label="Quiz progress"></div>
+        <div class="quiz-count" id="quiz-count">1 of 6</div>
+      </div>
+      <div class="quiz-question" id="quiz-question-area">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ SCREEN: RESULT REVEAL ============ -->
+<main id="screen-reveal" class="screen" aria-label="Your style result">
+  <div class="reveal-wrap">
+    <div class="reveal-inner" id="reveal-content">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</main>
+
+<!-- ============ SCREEN: FOR YOU ============ -->
+<main id="screen-foryou" class="screen" aria-label="Personalized recommendations">
+  <div class="foryou-wrap">
+    <div class="foryou-header">
+      <div>
+        <h2>Made for you, <span class="accent" id="foryou-style-name">—</span></h2>
+        <p id="foryou-sub">Sofas matched to your style, refined by our home furnishing experts.</p>
+      </div>
+      <button class="btn btn-ghost" data-action="retake-quiz">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Retake quiz
+      </button>
+    </div>
+
+    <div class="filter-bar" role="toolbar" aria-label="Filter products">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-chip active" data-filter="all">All matches</button>
+      <button class="filter-chip" data-filter="budget">Under SEK 5,000</button>
+      <button class="filter-chip" data-filter="small">Small spaces</button>
+      <button class="filter-chip" data-filter="sectional">Sectionals</button>
+      <button class="filter-chip" data-filter="sleeper">Sleeper</button>
+      <label class="compare-toggle">
+        <input type="checkbox" id="compare-toggle" />
+        <span>Compare mode</span>
+      </label>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</main>
+
+<!-- ============ COMPARE TRAY ============ -->
+<div class="compare-tray" id="compare-tray" role="region" aria-label="Comparison tray">
+  <div class="compare-tray-inner">
+    <div class="compare-tray-count" id="compare-count">0 of 3 selected</div>
+    <div class="compare-slots" id="compare-slots">
+      <div class="compare-slot">Pick 2–3 sofas</div>
+      <div class="compare-slot">…</div>
+      <div class="compare-slot">…</div>
+    </div>
+    <button class="btn-compare" id="compare-btn" disabled>Compare side by side</button>
+  </div>
+</div>
+
+<!-- ============ COMPARE MODAL ============ -->
+<div class="modal-overlay" id="compare-modal" role="dialog" aria-modal="true" aria-label="Compare sofas">
+  <div class="modal">
+    <button class="modal-close" data-action="close-modal" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="modal-header">
+      <h3>Compare your picks</h3>
+      <p>Same questions, side by side. Pick what matters to you.</p>
+    </div>
+    <div class="compare-table" id="compare-table">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li>New &amp; popular</li>
+          <li>Sofas &amp; armchairs</li>
+          <li>Storage &amp; organisation</li>
+          <li>Beds &amp; mattresses</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li>Home delivery</li>
+          <li>Assembly</li>
+          <li>Planning tools</li>
+          <li>Returns &amp; warranty</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li>Track your order</li>
+          <li>Customer service</li>
+          <li>Contact us</li>
+          <li>Find a store</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hej from us</h4>
+        <ul>
+          <li>About IKEA</li>
+          <li>Sustainability</li>
+          <li>IKEA Family</li>
+          <li>Newsroom</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Inter IKEA Systems B.V. — Prototype demo, Team 21</span>
+      <span>This is a student concept demo, not affiliated with IKEA.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// DATA: QUIZ QUESTIONS
+// ============================================================
+const STYLES = {
+  nordic: { name: 'Nordic Calm', emoji: '🌿' },
+  cozy:   { name: 'Cozy Modern', emoji: '🕯️' },
+  bold:   { name: 'Bold & Curated', emoji: '🎨' },
+  minimal:{ name: 'Modern Minimalist', emoji: '◻️' }
+};
+
+const QUESTIONS = [
+  {
+    eyebrow: 'Question 1 of 6',
+    question: 'What should your living room feel like?',
+    sub: 'Think about the mood — not the colour.',
+    why: 'We use this to set the emotional tone of your matches.',
+    type: 'cards',
+    options: [
+      { icon: '☕', title: 'A cozy retreat', desc: 'Soft, warm, layered',         score: { cozy: 3, nordic: 1 } },
+      { icon: '☀️', title: 'Bright & airy',   desc: 'Light, breezy, fresh',         score: { nordic: 3, minimal: 1 } },
+      { icon: '✨', title: 'A bold statement',desc: 'Confident, expressive',        score: { bold: 3 } },
+      { icon: '🍃', title: 'Calm & uncluttered', desc: 'Quiet, intentional',        score: { minimal: 3, nordic: 1 } }
+    ]
+  },
+  {
+    eyebrow: 'Question 2 of 6',
+    question: 'How do you use your sofa most?',
+    sub: 'Be honest — the perfect sofa fits your real life.',
+    why: 'Helps us prioritise durability, depth and seat firmness.',
+    type: 'cards',
+    options: [
+      { icon: '🎬', title: 'Movie marathons',  desc: 'Lounging, naps, snacks',      score: { cozy: 2, bold: 1 } },
+      { icon: '👯', title: 'Hosting friends',  desc: 'Conversation, drinks',        score: { bold: 2, minimal: 1 } },
+      { icon: '💻', title: 'Working from home',desc: 'Laptop on lap, calls',        score: { minimal: 2, nordic: 1 } },
+      { icon: '👨‍👩‍👧', title: 'Family chaos',     desc: 'Kids, pets, everything',      score: { cozy: 2, nordic: 1 } }
+    ]
+  },
+  {
+    eyebrow: 'Question 3 of 6',
+    question: 'How much room are we working with?',
+    sub: 'Approximate is fine.',
+    why: 'Sofas are matched to your space — no oversized surprises at delivery.',
+    type: 'cards',
+    options: [
+      { icon: '🏙️', title: 'Studio / compact', desc: 'Under 20 m² living area',     score: { minimal: 2, nordic: 1 } },
+      { icon: '🏘️', title: 'Medium',           desc: '20–35 m², most apartments',  score: { cozy: 1, bold: 1, nordic: 1, minimal: 1 } },
+      { icon: '🏡', title: 'Spacious',         desc: '35+ m², or open plan',        score: { bold: 2, cozy: 2 } }
+    ],
+    layout: 'three'
+  },
+  {
+    eyebrow: 'Question 4 of 6',
+    question: 'Which fabric speaks to you?',
+    sub: 'No wrong answer — pick what you\'d want to sit on.',
+    why: 'We tailor reviews for stain-resistance, pets, and longevity.',
+    type: 'palette',
+    options: [
+      {
+        title: 'Soft linen',
+        desc: 'Natural texture, breathable',
+        swatches: ['#E8DBC4', '#D4C19C', '#BFA77A'],
+        score: { nordic: 3, minimal: 1 }
+      },
+      {
+        title: 'Plush velvet',
+        desc: 'Rich, dramatic, warm',
+        swatches: ['#5C4B6E', '#3D6B5C', '#8E4B3D'],
+        score: { bold: 3, cozy: 1 }
+      },
+      {
+        title: 'Cozy boucle',
+        desc: 'Curly, soft, sculptural',
+        swatches: ['#F5EFE3', '#E2D5BD', '#C9B89C'],
+        score: { cozy: 3, nordic: 1 }
+      },
+      {
+        title: 'Clean leather',
+        desc: 'Smooth, sleek, durable',
+        swatches: ['#2C2C2C', '#5A4A3A', '#8A6F4F'],
+        score: { minimal: 3, bold: 1 }
+      }
+    ]
+  },
+  {
+    eyebrow: 'Question 5 of 6',
+    question: 'Which colour story do you live with?',
+    sub: 'Look at the swatches, not the words.',
+    why: 'Your colour palette guides not just the sofa, but the pillow recommendations.',
+    type: 'palette',
+    options: [
+      {
+        title: 'Quiet neutrals',
+        desc: 'Beige, cream, soft grey',
+        swatches: ['#F5F0E8', '#E0D6C4', '#B8AC95', '#6E6558'],
+        score: { nordic: 2, minimal: 2 }
+      },
+      {
+        title: 'Earthy warmth',
+        desc: 'Terracotta, ochre, olive',
+        swatches: ['#C16E4D', '#D9B062', '#7A8B4D', '#5A4A3A'],
+        score: { cozy: 3 }
+      },
+      {
+        title: 'Cool calm',
+        desc: 'Sage, dusty blue, charcoal',
+        swatches: ['#A8BAB0', '#7D95A8', '#5C6B7A', '#2E363E'],
+        score: { nordic: 2, minimal: 1 }
+      },
+      {
+        title: 'Bold contrast',
+        desc: 'Deep teal, mustard, plum',
+        swatches: ['#1F4D5C', '#D9A82E', '#5C2E4D', '#1A1A1A'],
+        score: { bold: 3 }
+      }
+    ]
+  },
+  {
+    eyebrow: 'Question 6 of 6 — last one!',
+    question: 'Last step. Which of these rooms feels most like home?',
+    sub: 'Trust your gut. The whole room — not just the sofa.',
+    why: 'This visual choice carries the most weight in your match — it captures taste in a way words can\'t.',
+    type: 'visual',
+    options: [
+      {
+        title: 'Nordic Calm',
+        desc: 'Light wood, neutrals, breathing room',
+        svg: 'room-nordic',
+        score: { nordic: 4 }
+      },
+      {
+        title: 'Cozy Modern',
+        desc: 'Layered textures, warm tones',
+        svg: 'room-cozy',
+        score: { cozy: 4 }
+      },
+      {
+        title: 'Bold & Curated',
+        desc: 'Rich colour, statement pieces',
+        svg: 'room-bold',
+        score: { bold: 4 }
+      },
+      {
+        title: 'Modern Minimalist',
+        desc: 'Sleek lines, restrained palette',
+        svg: 'room-minimal',
+        score: { minimal: 4 }
+      }
+    ]
+  }
+];
+
+// ============================================================
+// DATA: PRODUCTS
+// ============================================================
+const PRODUCTS = [
+  {
+    id: 'linnea',
+    name: 'LINNÉA',
+    desc: '3-seat sofa, Tallmyra beige',
+    price: 6995,
+    oldPrice: null,
+    rating: 4.6,
+    reviews: 1248,
+    width: '218 cm',
+    seats: 3,
+    sleeper: false,
+    sectional: false,
+    style: 'nordic',
+    crossover: ['minimal'],
+    svg: 'sofa-nordic',
+    bg: '#F5EFE3',
+    why: 'Light oak legs and clean lines match your Nordic Calm vibe. Removable linen-blend covers handle real life.',
+    materials: 'Linen-cotton blend, solid oak'
+  },
+  {
+    id: 'sondre',
+    name: 'SÖNDRE',
+    desc: 'Modular 4-seat sectional, Hillared olive',
+    price: 12495,
+    oldPrice: 13995,
+    rating: 4.7,
+    reviews: 894,
+    width: '291 cm',
+    seats: 4,
+    sleeper: false,
+    sectional: true,
+    style: 'cozy',
+    crossover: ['bold'],
+    svg: 'sofa-sectional',
+    bg: '#E8DEC8',
+    why: 'Deep modular seating built for movie marathons and family chaos — the L-shape works in your medium-to-large room.',
+    materials: 'Polyester velvet, plywood frame'
+  },
+  {
+    id: 'mira',
+    name: 'MIRA',
+    desc: 'Loveseat, Gunnared dark grey',
+    price: 4495,
+    oldPrice: null,
+    rating: 4.4,
+    reviews: 612,
+    width: '162 cm',
+    seats: 2,
+    sleeper: false,
+    sectional: false,
+    style: 'minimal',
+    crossover: ['nordic'],
+    svg: 'sofa-loveseat',
+    bg: '#EFEAE0',
+    why: 'Compact at 162 cm — fits your small-space brief. Sleek profile, minimal visual weight.',
+    materials: 'Recycled polyester, steel base'
+  },
+  {
+    id: 'astor',
+    name: 'ÅSTOR',
+    desc: '3-seat sofa, Djuparp teal',
+    price: 9995,
+    oldPrice: null,
+    rating: 4.8,
+    reviews: 1567,
+    width: '226 cm',
+    seats: 3,
+    sleeper: false,
+    sectional: false,
+    style: 'bold',
+    crossover: ['cozy'],
+    svg: 'sofa-midcentury',
+    bg: '#E5D8C2',
+    why: 'Mid-century silhouette with tapered legs and a velvet finish — the statement piece your bold palette wants.',
+    materials: 'Polyester velvet, walnut-stained legs'
+  },
+  {
+    id: 'frihet',
+    name: 'FRIHÉT',
+    desc: 'Sleeper sofa with storage, Skiftebo grey',
+    price: 5995,
+    oldPrice: 6995,
+    rating: 4.5,
+    reviews: 2103,
+    width: '230 cm',
+    seats: 3,
+    sleeper: true,
+    sectional: false,
+    style: 'cozy',
+    crossover: ['minimal'],
+    svg: 'sofa-sleeper',
+    bg: '#E0D6C4',
+    why: 'Hides a guest bed and storage inside — perfect if you host or work from home in a single room.',
+    materials: 'Polyester, steel mechanism'
+  },
+  {
+    id: 'solara',
+    name: 'SOLARA',
+    desc: 'Curved 3-seat sofa, Risane natural',
+    price: 11495,
+    oldPrice: null,
+    rating: 4.7,
+    reviews: 458,
+    width: '244 cm',
+    seats: 3,
+    sleeper: false,
+    sectional: false,
+    style: 'bold',
+    crossover: ['cozy'],
+    svg: 'sofa-curved',
+    bg: '#EBE0CA',
+    why: 'Sculptural boucle curves — softens an open-plan space and gives bold rooms a focal point.',
+    materials: 'Boucle wool blend, beech frame'
+  },
+  {
+    id: 'hagen',
+    name: 'HÅGEN',
+    desc: 'Low-profile 3-seater, Kelinge sand',
+    price: 7995,
+    oldPrice: null,
+    rating: 4.6,
+    reviews: 723,
+    width: '232 cm',
+    seats: 3,
+    sleeper: false,
+    sectional: false,
+    style: 'minimal',
+    crossover: ['nordic', 'bold'],
+    svg: 'sofa-low',
+    bg: '#EEE4D2',
+    why: 'Low silhouette keeps sight lines open in small rooms. Tight, tailored cushions — minimalist by design.',
+    materials: 'Cotton-poly blend, ash legs'
+  },
+  {
+    id: 'oslo',
+    name: 'OSLØ',
+    desc: '2-seat loveseat, Knisa light beige',
+    price: 3495,
+    oldPrice: 3995,
+    rating: 4.3,
+    reviews: 1845,
+    width: '155 cm',
+    seats: 2,
+    sleeper: false,
+    sectional: false,
+    style: 'nordic',
+    crossover: ['minimal'],
+    svg: 'sofa-loveseat',
+    bg: '#F0E8D8',
+    why: 'Compact, affordable, and dressed in soft Knisa — the entry point to your Nordic Calm style.',
+    materials: 'Cotton blend, solid pine'
+  },
+  {
+    id: 'leander',
+    name: 'LEANDER',
+    desc: 'Chesterfield 3-seat, Grann cognac',
+    price: 14995,
+    oldPrice: null,
+    rating: 4.8,
+    reviews: 312,
+    width: '215 cm',
+    seats: 3,
+    sleeper: false,
+    sectional: false,
+    style: 'bold',
+    crossover: [],
+    svg: 'sofa-tufted',
+    bg: '#E8D8B8',
+    why: 'Hand-tufted leather Chesterfield — for the curated, characterful room you described.',
+    materials: 'Full-grain leather, hardwood frame'
+  }
+];
+
+// ============================================================
+// SVG BANK — sofas and inspo
+// ============================================================
+function sofaSVG(type) {
+  const sofas = {
+    'sofa-nordic': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:75%;height:auto">
+      <rect x="40" y="80" width="200" height="50" rx="6" fill="#D4C19C"/>
+      <rect x="40" y="120" width="200" height="40" rx="4" fill="#BFA77A"/>
+      <rect x="50" y="88" width="55" height="38" rx="4" fill="#E8DBC4"/>
+      <rect x="111" y="88" width="55" height="38" rx="4" fill="#E8DBC4"/>
+      <rect x="172" y="88" width="58" height="38" rx="4" fill="#E8DBC4"/>
+      <rect x="36" y="85" width="10" height="75" rx="3" fill="#A89376"/>
+      <rect x="234" y="85" width="10" height="75" rx="3" fill="#A89376"/>
+      <rect x="50" y="158" width="5" height="14" fill="#8B6F47"/>
+      <rect x="225" y="158" width="5" height="14" fill="#8B6F47"/>
+    </svg>`,
+    'sofa-sectional': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:auto">
+      <rect x="20" y="85" width="180" height="50" rx="6" fill="#7A8B4D"/>
+      <rect x="20" y="125" width="180" height="42" rx="4" fill="#6B7A40"/>
+      <rect x="180" y="85" width="70" height="82" rx="6" fill="#7A8B4D"/>
+      <rect x="32" y="93" width="50" height="38" rx="4" fill="#9BAD6E"/>
+      <rect x="88" y="93" width="50" height="38" rx="4" fill="#9BAD6E"/>
+      <rect x="144" y="93" width="50" height="38" rx="4" fill="#9BAD6E"/>
+      <rect x="188" y="93" width="56" height="36" rx="4" fill="#9BAD6E"/>
+      <rect x="16" y="90" width="10" height="80" rx="3" fill="#5C6B38"/>
+    </svg>`,
+    'sofa-loveseat': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:65%;height:auto">
+      <rect x="65" y="80" width="150" height="48" rx="6" fill="#7A6E5C"/>
+      <rect x="65" y="120" width="150" height="40" rx="4" fill="#5C5246"/>
+      <rect x="75" y="88" width="60" height="38" rx="4" fill="#9C8E78"/>
+      <rect x="141" y="88" width="65" height="38" rx="4" fill="#9C8E78"/>
+      <rect x="61" y="85" width="10" height="75" rx="3" fill="#5C5246"/>
+      <rect x="209" y="85" width="10" height="75" rx="3" fill="#5C5246"/>
+      <rect x="73" y="158" width="5" height="14" fill="#1A1A1A"/>
+      <rect x="202" y="158" width="5" height="14" fill="#1A1A1A"/>
+    </svg>`,
+    'sofa-midcentury': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:75%;height:auto">
+      <rect x="40" y="80" width="200" height="42" rx="20" fill="#1F4D5C"/>
+      <rect x="40" y="115" width="200" height="38" rx="3" fill="#163D4A"/>
+      <rect x="50" y="90" width="55" height="30" rx="3" fill="#266270"/>
+      <rect x="111" y="90" width="55" height="30" rx="3" fill="#266270"/>
+      <rect x="172" y="90" width="58" height="30" rx="3" fill="#266270"/>
+      <rect x="36" y="85" width="10" height="70" rx="3" fill="#0F2C36"/>
+      <rect x="234" y="85" width="10" height="70" rx="3" fill="#0F2C36"/>
+      <line x1="55" y1="153" x2="50" y2="172" stroke="#5C3A26" stroke-width="3" stroke-linecap="round"/>
+      <line x1="225" y1="153" x2="230" y2="172" stroke="#5C3A26" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+    'sofa-sleeper': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:78%;height:auto">
+      <rect x="30" y="85" width="220" height="48" rx="4" fill="#6E6E6E"/>
+      <rect x="30" y="125" width="220" height="42" rx="3" fill="#525252"/>
+      <rect x="42" y="93" width="62" height="36" rx="3" fill="#8A8A8A"/>
+      <rect x="110" y="93" width="62" height="36" rx="3" fill="#8A8A8A"/>
+      <rect x="178" y="93" width="64" height="36" rx="3" fill="#8A8A8A"/>
+      <line x1="40" y1="155" x2="240" y2="155" stroke="#3A3A3A" stroke-width="1.5"/>
+      <rect x="26" y="90" width="8" height="78" rx="2" fill="#3A3A3A"/>
+      <rect x="246" y="90" width="8" height="78" rx="2" fill="#3A3A3A"/>
+    </svg>`,
+    'sofa-curved': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:auto">
+      <path d="M30 130 Q30 80 90 80 L190 80 Q250 80 250 130 L250 165 Q250 170 245 170 L35 170 Q30 170 30 165 Z" fill="#E8DBC4"/>
+      <path d="M40 125 Q40 90 95 90 L185 90 Q240 90 240 125" fill="none" stroke="#C9B89E" stroke-width="2"/>
+      <ellipse cx="80" cy="120" rx="25" ry="20" fill="#F5EFE3"/>
+      <ellipse cx="140" cy="115" rx="28" ry="22" fill="#F5EFE3"/>
+      <ellipse cx="200" cy="120" rx="25" ry="20" fill="#F5EFE3"/>
+    </svg>`,
+    'sofa-low': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:80%;height:auto">
+      <rect x="30" y="95" width="220" height="32" rx="4" fill="#D4C19C"/>
+      <rect x="30" y="122" width="220" height="38" rx="3" fill="#BFA77A"/>
+      <rect x="42" y="100" width="62" height="24" rx="3" fill="#E8DBC4"/>
+      <rect x="110" y="100" width="62" height="24" rx="3" fill="#E8DBC4"/>
+      <rect x="178" y="100" width="64" height="24" rx="3" fill="#E8DBC4"/>
+      <rect x="26" y="100" width="8" height="60" rx="2" fill="#A89376"/>
+      <rect x="246" y="100" width="8" height="60" rx="2" fill="#A89376"/>
+      <rect x="40" y="155" width="4" height="14" fill="#7A5C3D"/>
+      <rect x="236" y="155" width="4" height="14" fill="#7A5C3D"/>
+    </svg>`,
+    'sofa-tufted': `<svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" style="width:75%;height:auto">
+      <rect x="40" y="78" width="200" height="55" rx="22" fill="#8B5A2B"/>
+      <rect x="40" y="128" width="200" height="38" rx="4" fill="#6B4523"/>
+      <circle cx="65" cy="95" r="2.5" fill="#5A3818"/>
+      <circle cx="90" cy="95" r="2.5" fill="#5A3818"/>
+      <circle cx="115" cy="95" r="2.5" fill="#5A3818"/>
+      <circle cx="140" cy="95" r="2.5" fill="#5A3818"/>
+      <circle cx="165" cy="95" r="2.5" fill="#5A3818"/>
+      <circle cx="190" cy="95" r="2.5" fill="#5A3818"/>
+      <circle cx="215" cy="95" r="2.5" fill="#5A3818"/>
+      <circle cx="78" cy="115" r="2.5" fill="#5A3818"/>
+      <circle cx="103" cy="115" r="2.5" fill="#5A3818"/>
+      <circle cx="128" cy="115" r="2.5" fill="#5A3818"/>
+      <circle cx="153" cy="115" r="2.5" fill="#5A3818"/>
+      <circle cx="178" cy="115" r="2.5" fill="#5A3818"/>
+      <circle cx="203" cy="115" r="2.5" fill="#5A3818"/>
+      <rect x="36" y="85" width="12" height="80" rx="6" fill="#6B4523"/>
+      <rect x="232" y="85" width="12" height="80" rx="6" fill="#6B4523"/>
+      <rect x="46" y="160" width="4" height="14" fill="#3D2817"/>
+      <rect x="230" y="160" width="4" height="14" fill="#3D2817"/>
+    </svg>`
+  };
+  return sofas[type] || sofas['sofa-nordic'];
+}
+
+function roomSVG(type) {
+  const rooms = {
+    'room-nordic': `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <rect width="320" height="240" fill="#F5EFE3"/>
+      <rect y="180" width="320" height="60" fill="#D9C8AC"/>
+      <rect x="40" y="30" width="40" height="60" fill="white" stroke="#B5A88E" stroke-width="2"/>
+      <rect x="48" y="40" width="24" height="40" fill="#A8BAB0"/>
+      <!-- sofa -->
+      <rect x="80" y="120" width="160" height="40" rx="5" fill="#D4C19C"/>
+      <rect x="80" y="155" width="160" height="32" rx="3" fill="#BFA77A"/>
+      <rect x="88" y="128" width="45" height="28" rx="3" fill="#E8DBC4"/>
+      <rect x="138" y="128" width="45" height="28" rx="3" fill="#E8DBC4"/>
+      <rect x="188" y="128" width="48" height="28" rx="3" fill="#E8DBC4"/>
+      <!-- plant -->
+      <rect x="265" y="155" width="22" height="28" fill="#B85B3A"/>
+      <path d="M276 155 Q270 120 264 105 M276 155 Q282 120 288 105" stroke="#3D5F3D" stroke-width="2" fill="none"/>
+      <ellipse cx="268" cy="108" rx="5" ry="9" fill="#3D5F3D"/>
+      <ellipse cx="284" cy="108" rx="5" ry="9" fill="#3D5F3D"/>
+      <!-- rug -->
+      <ellipse cx="160" cy="200" rx="105" ry="15" fill="#E8DEC8"/>
+    </svg>`,
+    'room-cozy': `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <rect width="320" height="240" fill="#E5C9A8"/>
+      <rect y="180" width="320" height="60" fill="#A87B52"/>
+      <!-- lamp -->
+      <path d="M270 30 L290 60 L260 60 Z" fill="#D9A862"/>
+      <line x1="275" y1="60" x2="275" y2="155" stroke="#3D2817" stroke-width="2"/>
+      <!-- sofa -->
+      <rect x="50" y="115" width="170" height="45" rx="6" fill="#8B4A2B"/>
+      <rect x="50" y="155" width="170" height="35" rx="3" fill="#6B3818"/>
+      <rect x="60" y="123" width="48" height="32" rx="3" fill="#A8623D"/>
+      <rect x="114" y="123" width="48" height="32" rx="3" fill="#A8623D"/>
+      <rect x="168" y="123" width="48" height="32" rx="3" fill="#A8623D"/>
+      <!-- pillows -->
+      <rect x="65" y="135" width="22" height="22" rx="3" fill="#D9A862" transform="rotate(-5 76 146)"/>
+      <rect x="190" y="135" width="22" height="22" rx="3" fill="#5C8A4A" transform="rotate(5 201 146)"/>
+      <!-- frame -->
+      <rect x="240" y="80" width="50" height="35" fill="white" stroke="#3D2817" stroke-width="2"/>
+      <rect x="247" y="87" width="36" height="21" fill="#5C2E4D"/>
+      <!-- rug -->
+      <ellipse cx="135" cy="200" rx="115" ry="14" fill="#7A4523"/>
+    </svg>`,
+    'room-bold': `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <rect width="320" height="240" fill="#1F4D5C"/>
+      <rect y="180" width="320" height="60" fill="#0F2C36"/>
+      <!-- arch -->
+      <path d="M180 30 Q180 10 220 10 L260 10 Q300 10 300 30 L300 110 L180 110 Z" fill="#D9A82E"/>
+      <!-- sofa -->
+      <rect x="40" y="115" width="170" height="42" rx="20" fill="#5C2E4D"/>
+      <rect x="40" y="150" width="170" height="38" rx="3" fill="#3D1A2E"/>
+      <rect x="50" y="125" width="48" height="28" rx="3" fill="#7A4063"/>
+      <rect x="104" y="125" width="48" height="28" rx="3" fill="#7A4063"/>
+      <rect x="158" y="125" width="48" height="28" rx="3" fill="#7A4063"/>
+      <rect x="58" y="135" width="18" height="18" rx="2" fill="#D9A82E"/>
+      <line x1="55" y1="188" x2="50" y2="200" stroke="#1A1A1A" stroke-width="3"/>
+      <line x1="195" y1="188" x2="200" y2="200" stroke="#1A1A1A" stroke-width="3"/>
+      <!-- floor lamp -->
+      <line x1="280" y1="40" x2="280" y2="180" stroke="#D9A82E" stroke-width="2"/>
+      <ellipse cx="280" cy="38" rx="14" ry="8" fill="#D9A82E"/>
+      <!-- pot plant -->
+      <rect x="248" y="155" width="22" height="28" fill="#D9A82E"/>
+      <path d="M259 155 Q255 130 250 120 M259 155 Q263 130 268 120" stroke="#7A8B4D" stroke-width="2" fill="none"/>
+    </svg>`,
+    'room-minimal': `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+      <rect width="320" height="240" fill="#F0F0EB"/>
+      <rect y="180" width="320" height="60" fill="#DAD6CC"/>
+      <!-- frame -->
+      <rect x="50" y="40" width="40" height="50" fill="white" stroke="#9C9C9C" stroke-width="1"/>
+      <!-- sofa: low, sleek -->
+      <rect x="70" y="135" width="180" height="28" rx="3" fill="#7A6E5C"/>
+      <rect x="70" y="160" width="180" height="32" rx="2" fill="#5C5246"/>
+      <rect x="80" y="141" width="50" height="20" rx="2" fill="#9C8E78"/>
+      <rect x="135" y="141" width="50" height="20" rx="2" fill="#9C8E78"/>
+      <rect x="190" y="141" width="55" height="20" rx="2" fill="#9C8E78"/>
+      <rect x="66" y="140" width="6" height="50" rx="2" fill="#3D3326"/>
+      <rect x="248" y="140" width="6" height="50" rx="2" fill="#3D3326"/>
+      <!-- side table -->
+      <rect x="270" y="155" width="32" height="38" fill="#7A6E5C"/>
+      <line x1="270" y1="155" x2="302" y2="155" stroke="#3D3326" stroke-width="1"/>
+      <!-- simple vase -->
+      <ellipse cx="286" cy="148" rx="6" ry="8" fill="#D4D0C4"/>
+    </svg>`
+  };
+  return rooms[type] || rooms['room-nordic'];
+}
+
+function inspoSVG(type) {
+  return roomSVG(type);
+}
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  currentScreen: 'landing',
+  quizStep: 0,
+  scores: { nordic: 0, cozy: 0, bold: 0, minimal: 0 },
+  selections: [],
+  resultStyle: null,
+  compareMode: false,
+  compareList: [],
+  favourites: new Set(),
+  filter: 'all'
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  state.currentScreen = name;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// LANDING — render inspiration cards
+// ============================================================
+function renderLanding() {
+  document.getElementById('inspo-1').innerHTML = roomSVG('room-nordic');
+  document.getElementById('inspo-2').innerHTML = roomSVG('room-cozy');
+  document.getElementById('inspo-3').innerHTML = roomSVG('room-minimal');
+  document.getElementById('inspo-4').innerHTML = roomSVG('room-bold');
+}
+
+// ============================================================
+// QUIZ RENDER
+// ============================================================
+function renderQuiz() {
+  const q = QUESTIONS[state.quizStep];
+  const area = document.getElementById('quiz-question-area');
+
+  // Progress dots
+  const dotsEl = document.getElementById('quiz-progress');
+  dotsEl.innerHTML = QUESTIONS.map((_, i) => {
+    let cls = '';
+    if (i < state.quizStep) cls = 'done';
+    else if (i === state.quizStep) cls = 'current';
+    return `<div class="progress-dot ${cls}" aria-hidden="true"></div>`;
+  }).join('');
+  document.getElementById('quiz-count').textContent = `${state.quizStep + 1} of ${QUESTIONS.length}`;
+
+  // Question body
+  let optionsHTML = '';
+  const selectedIdx = state.selections[state.quizStep];
+
+  if (q.type === 'cards') {
+    const layoutClass = q.layout === 'three' ? 'three' : '';
+    optionsHTML = `<div class="options-grid ${layoutClass}">` +
+      q.options.map((opt, i) => `
+        <button class="option-card ${selectedIdx === i ? 'selected' : ''}" data-opt="${i}">
+          <div class="option-icon">${opt.icon}</div>
+          <div class="option-text-block">
+            <div class="option-title">${opt.title}</div>
+            <div class="option-desc">${opt.desc}</div>
+          </div>
+        </button>
+      `).join('') + `</div>`;
+  } else if (q.type === 'palette') {
+    optionsHTML = `<div class="palette-grid">` +
+      q.options.map((opt, i) => `
+        <button class="palette-card ${selectedIdx === i ? 'selected' : ''}" data-opt="${i}">
+          <div class="palette-swatches">
+            ${opt.swatches.map(c => `<div class="swatch" style="background:${c}"></div>`).join('')}
+          </div>
+          <div class="palette-title">${opt.title}</div>
+          <div class="palette-desc">${opt.desc}</div>
+        </button>
+      `).join('') + `</div>`;
+  } else if (q.type === 'visual') {
+    optionsHTML = `<div class="visual-options-grid">` +
+      q.options.map((opt, i) => `
+        <button class="visual-option ${selectedIdx === i ? 'selected' : ''}" data-opt="${i}">
+          <div class="visual-option-img">${roomSVG(opt.svg)}</div>
+          <div class="visual-option-info">
+            <div>
+              <h4>${opt.title}</h4>
+              <p>${opt.desc}</p>
+            </div>
+            <div class="check">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+          </div>
+        </button>
+      `).join('') + `</div>`;
+  }
+
+  const isLast = state.quizStep === QUESTIONS.length - 1;
+
+  area.innerHTML = `
+    <span class="quiz-eyebrow">${q.eyebrow}</span>
+    <h2 class="quiz-q-text">${q.question}</h2>
+    <p class="quiz-q-sub">${q.sub}</p>
+    <div class="quiz-why" title="${q.why}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Why we ask: ${q.why}
+    </div>
+    ${optionsHTML}
+    <div class="quiz-actions">
+      <button class="btn btn-ghost" data-action="quiz-prev" ${state.quizStep === 0 ? 'style="visibility:hidden"' : ''}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Previous
+      </button>
+      <button class="btn btn-primary" data-action="quiz-next" ${selectedIdx === undefined ? 'disabled' : ''}>
+        ${isLast ? 'See my style' : 'Next'}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  `;
+
+  // Hook up option clicks
+  area.querySelectorAll('[data-opt]').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.opt);
+      state.selections[state.quizStep] = idx;
+      renderQuiz();
+    });
+  });
+}
+
+// ============================================================
+// SCORING
+// ============================================================
+function computeStyle() {
+  const scores = { nordic: 0, cozy: 0, bold: 0, minimal: 0 };
+  state.selections.forEach((selIdx, qIdx) => {
+    if (selIdx === undefined) return;
+    const opt = QUESTIONS[qIdx].options[selIdx];
+    for (const [key, val] of Object.entries(opt.score)) {
+      scores[key] += val;
+    }
+  });
+  state.scores = scores;
+  let topStyle = 'nordic', topScore = -1;
+  for (const [s, v] of Object.entries(scores)) {
+    if (v > topScore) { topScore = v; topStyle = s; }
+  }
+  state.resultStyle = topStyle;
+}
+
+// ============================================================
+// REVEAL RENDER
+// ============================================================
+const STYLE_COPY = {
+  nordic: {
+    title: 'Nordic Calm',
+    accent: 'Calm',
+    tagline: 'Light, breathable, deeply liveable. You want a room that feels like a deep breath — soft neutrals, natural materials, and just enough texture to feel alive.',
+    traits: [
+      { icon: '🌾', label: 'Materials', value: 'Linen, oak, wool' },
+      { icon: '🤍', label: 'Palette', value: 'Soft neutrals' },
+      { icon: '✦', label: 'Vibe', value: 'Quiet, intentional' }
+    ]
+  },
+  cozy: {
+    title: 'Cozy Modern',
+    accent: 'Cozy',
+    tagline: 'Soft to land on, warm to look at. You want a sofa that gets better with use — layered textures, earthy tones, and room to sink in.',
+    traits: [
+      { icon: '🕯️', label: 'Materials', value: 'Velvet, boucle, wood' },
+      { icon: '🍂', label: 'Palette', value: 'Warm earth tones' },
+      { icon: '🤗', label: 'Vibe', value: 'Inviting, lived-in' }
+    ]
+  },
+  bold: {
+    title: 'Bold & Curated',
+    accent: 'Bold',
+    tagline: 'Confident, expressive, full of character. You\'re not afraid of colour or a statement silhouette — your sofa should be the room\'s centrepiece.',
+    traits: [
+      { icon: '💎', label: 'Materials', value: 'Velvet, leather, brass' },
+      { icon: '🎨', label: 'Palette', value: 'Rich, contrasting' },
+      { icon: '🔥', label: 'Vibe', value: 'Distinct, characterful' }
+    ]
+  },
+  minimal: {
+    title: 'Modern Minimalist',
+    accent: 'Minimalist',
+    tagline: 'Clean, restrained, considered. Every line has a reason. You want a sofa that disappears into a beautifully composed room.',
+    traits: [
+      { icon: '◻️', label: 'Materials', value: 'Leather, cotton, steel' },
+      { icon: '🪨', label: 'Palette', value: 'Stone, charcoal' },
+      { icon: '🧭', label: 'Vibe', value: 'Composed, precise' }
+    ]
+  }
+};
+
+function renderReveal() {
+  const content = document.getElementById('reveal-content');
+  // Loading state first
+  content.innerHTML = `
+    <div class="reveal-loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="reveal-loading-msg">Reading your answers…</p>
+      <p class="reveal-loading-sub">Matching against 9 sofas in your size range.</p>
+    </div>
+  `;
+
+  setTimeout(() => {
+    const style = STYLE_COPY[state.resultStyle];
+    const total = Object.values(state.scores).reduce((a,b)=>a+b, 0) || 1;
+    const breakdown = Object.entries(state.scores)
+      .sort((a,b) => b[1]-a[1])
+      .map(([k,v]) => `<span style="margin-right:14px"><strong>${STYLES[k].name}:</strong> ${Math.round(v/total*100)}%</span>`)
+      .join('');
+
+    content.innerHTML = `
+      <div class="reveal-card">
+        <div class="reveal-banner">
+          <div class="reveal-eyebrow">Your sofa style is</div>
+          <h1 class="reveal-title"><span class="accent">${style.accent}</span> ${style.title.replace(style.accent, '').trim()}</h1>
+          <p class="reveal-tagline">${style.tagline}</p>
+        </div>
+        <div class="reveal-body">
+          <div class="reveal-traits">
+            ${style.traits.map(t => `
+              <div class="trait">
+                <div class="trait-icon">${t.icon}</div>
+                <div class="trait-label">${t.label}</div>
+                <div class="trait-value">${t.value}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="padding:20px 0;color:var(--ink-soft);font-size:13px;line-height:1.6">
+            <strong style="color:var(--ink)">Your full style breakdown:</strong><br/>
+            ${breakdown}
+            <div style="margin-top:8px;font-size:12px">↑ Want to adjust? You can refine your match anytime on the next page.</div>
+          </div>
+          <div class="reveal-actions">
+            <button class="btn btn-primary" data-action="show-foryou">
+              See my sofas
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-ghost" data-action="retake-quiz">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Retake quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }, 1400);
+}
+
+// ============================================================
+// FOR YOU RENDER
+// ============================================================
+function renderForYou() {
+  const style = STYLE_COPY[state.resultStyle];
+  document.getElementById('foryou-style-name').textContent = style.title;
+
+  // Score every product
+  const scored = PRODUCTS.map(p => {
+    let score = 0;
+    if (p.style === state.resultStyle) score += 100;
+    if (p.crossover.includes(state.resultStyle)) score += 40;
+    return { ...p, matchScore: score };
+  }).sort((a,b) => b.matchScore - a.matchScore);
+
+  // Apply filter
+  let filtered = scored;
+  if (state.filter === 'budget') filtered = scored.filter(p => p.price < 5000);
+  else if (state.filter === 'small') filtered = scored.filter(p => p.seats <= 2 || parseInt(p.width) < 200);
+  else if (state.filter === 'sectional') filtered = scored.filter(p => p.sectional);
+  else if (state.filter === 'sleeper') filtered = scored.filter(p => p.sleeper);
+
+  if (filtered.length === 0) {
+    document.getElementById('products-grid').innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--bg-warm);border-radius:8px">
+        <p style="font-size:18px;font-weight:600;margin-bottom:8px">No matches with this filter</p>
+        <p style="color:var(--ink-soft);margin-bottom:16px">Try "All matches" or a different filter.</p>
+        <button class="btn btn-primary" onclick="state.filter='all';document.querySelectorAll('.filter-chip').forEach(c=>c.classList.toggle('active',c.dataset.filter==='all'));renderForYou()">Show all matches</button>
+      </div>
+    `;
+    return;
+  }
+
+  document.getElementById('products-grid').innerHTML = filtered.map((p, idx) => {
+    const matchLabel = idx === 0 ? 'TOP MATCH' : (p.style === state.resultStyle ? 'GREAT MATCH' : 'YOU MIGHT ALSO LIKE');
+    const matchClass = idx === 0 ? 'top' : '';
+    const isFav = state.favourites.has(p.id);
+    const isCompare = state.compareList.includes(p.id);
+    return `
+      <article class="product-card ${isCompare ? 'selected-compare' : ''}" data-id="${p.id}">
+        <div class="product-img" style="background:${p.bg}">
+          <span class="match-badge ${matchClass}">${matchLabel}</span>
+          <button class="heart-btn ${isFav ? 'active' : ''}" data-action="fav" data-id="${p.id}" aria-label="${isFav ? 'Remove from favourites' : 'Add to favourites'}">
+            <svg viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="compare-check" data-action="compare-toggle" data-id="${p.id}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="display:${isCompare ? 'inline' : 'none'}"><path d="M20 6 9 17l-5-5"/></svg>
+            ${isCompare ? 'Selected' : 'Compare'}
+          </button>
+        </div>
+        <div class="product-info">
+          <div class="price-tag">
+            <span class="currency">SEK</span>${p.price.toLocaleString('sv-SE')}
+            ${p.oldPrice ? `<span class="price-old">SEK ${p.oldPrice.toLocaleString('sv-SE')}</span>` : ''}
+          </div>
+          <h3 class="product-name">${p.name}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-rating">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>${p.rating} · ${p.reviews.toLocaleString()} reviews</span>
+          </div>
+          <div class="why-pill">
+            <strong>Why this for you:</strong> ${p.why}
+          </div>
+          <div class="product-meta">
+            <span>${p.width} wide · ${p.seats}-seat</span>
+            <a href="#" class="store-link">See in nearest store →</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  // wire up favourites + compare
+  document.querySelectorAll('[data-action="fav"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      if (state.favourites.has(id)) state.favourites.delete(id);
+      else state.favourites.add(id);
+      renderForYou();
+    });
+  });
+  document.querySelectorAll('[data-action="compare-toggle"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.id;
+      const i = state.compareList.indexOf(id);
+      if (i >= 0) state.compareList.splice(i, 1);
+      else if (state.compareList.length < 3) state.compareList.push(id);
+      renderForYou();
+      renderCompareTray();
+    });
+  });
+}
+
+function renderCompareTray() {
+  const tray = document.getElementById('compare-tray');
+  const count = state.compareList.length;
+  document.getElementById('compare-count').textContent = `${count} of 3 selected`;
+  const slots = document.getElementById('compare-slots');
+  const items = [0,1,2].map(i => {
+    const id = state.compareList[i];
+    if (!id) return '<div class="compare-slot">Pick 2–3 sofas</div>';
+    const p = PRODUCTS.find(x => x.id === id);
+    return `<div class="compare-slot filled">${p.name}</div>`;
+  }).join('');
+  slots.innerHTML = items;
+  const btn = document.getElementById('compare-btn');
+  btn.disabled = count < 2;
+  if (state.compareMode) tray.classList.add('show');
+  else tray.classList.remove('show');
+}
+
+function renderCompareModal() {
+  if (state.compareList.length < 2) return;
+  const products = state.compareList.map(id => PRODUCTS.find(p => p.id === id));
+  const cols = products.length;
+  const gridCols = `200px repeat(${cols}, 1fr)`;
+  const table = document.getElementById('compare-table');
+
+  const rows = [
+    { label: '', render: p => `<div class="compare-img-wrap" style="background:${p.bg}">${sofaSVG(p.svg)}</div>` },
+    { label: 'Name', render: p => `<strong>${p.name}</strong><br/><span style="font-size:12px;color:var(--ink-soft)">${p.desc}</span>` },
+    { label: 'Price', render: p => `<span class="price-tag"><span class="currency">SEK</span>${p.price.toLocaleString('sv-SE')}</span>` },
+    { label: 'Width', render: p => p.width },
+    { label: 'Seats', render: p => `${p.seats}-seat` },
+    { label: 'Materials', render: p => p.materials },
+    { label: 'Sleeper bed', render: p => p.sleeper ? '<span class="check-icon">✓ Yes</span>' : '<span class="x-icon">✕ No</span>' },
+    { label: 'Modular / sectional', render: p => p.sectional ? '<span class="check-icon">✓ Yes</span>' : '<span class="x-icon">✕ No</span>' },
+    { label: 'Customer rating', render: p => `<span class="stars">★★★★★</span> ${p.rating} <span style="color:var(--ink-soft);font-size:12px">(${p.reviews.toLocaleString()})</span>` },
+    { label: 'Why we picked it', render: p => `<span style="font-size:13px;line-height:1.5">${p.why}</span>` }
+  ];
+
+  table.innerHTML = rows.map(r => `
+    <div class="compare-row" style="grid-template-columns:${gridCols}">
+      <div class="label">${r.label}</div>
+      ${products.map(p => `<div class="value">${r.render(p)}</div>`).join('')}
+    </div>
+  `).join('');
+
+  document.getElementById('compare-modal').classList.add('show');
+}
+
+// ============================================================
+// EVENT HANDLING
+// ============================================================
+document.addEventListener('click', (e) => {
+  const target = e.target.closest('[data-action]');
+  if (!target) return;
+  const action = target.dataset.action;
+
+  if (action === 'start-quiz') {
+    e.preventDefault();
+    state.quizStep = 0;
+    state.selections = [];
+    state.scores = { nordic: 0, cozy: 0, bold: 0, minimal: 0 };
+    showScreen('quiz');
+    renderQuiz();
+  } else if (action === 'quiz-back') {
+    showScreen('landing');
+  } else if (action === 'quiz-prev') {
+    if (state.quizStep > 0) { state.quizStep--; renderQuiz(); }
+  } else if (action === 'quiz-next') {
+    if (state.selections[state.quizStep] === undefined) return;
+    if (state.quizStep === QUESTIONS.length - 1) {
+      computeStyle();
+      showScreen('reveal');
+      renderReveal();
+    } else {
+      state.quizStep++;
+      renderQuiz();
+    }
+  } else if (action === 'show-foryou') {
+    showScreen('foryou');
+    renderForYou();
+    renderCompareTray();
+  } else if (action === 'retake-quiz') {
+    state.quizStep = 0;
+    state.selections = [];
+    state.compareList = [];
+    state.compareMode = false;
+    document.getElementById('compare-toggle').checked = false;
+    document.body.classList.remove('compare-mode');
+    showScreen('quiz');
+    renderQuiz();
+  } else if (action === 'close-modal') {
+    document.getElementById('compare-modal').classList.remove('show');
+  }
+});
+
+// Filter chips
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.filter = chip.dataset.filter;
+    renderForYou();
+  });
+});
+
+// Compare toggle
+document.getElementById('compare-toggle').addEventListener('change', (e) => {
+  state.compareMode = e.target.checked;
+  document.body.classList.toggle('compare-mode', state.compareMode);
+  if (!state.compareMode) {
+    state.compareList = [];
+    renderForYou();
+  }
+  renderCompareTray();
+});
+
+// Compare button
+document.getElementById('compare-btn').addEventListener('click', () => {
+  renderCompareModal();
+});
+
+// Click outside modal to close
+document.getElementById('compare-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'compare-modal') {
+    e.target.classList.remove('show');
+  }
+});
+
+// Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    document.getElementById('compare-modal').classList.remove('show');
+  }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderLanding();
+
+// Inject sofa SVGs into product cards on render (already handled inline above)
+// Inject inspo images
+function injectInspoImages() {
+  const ids = ['inspo-1', 'inspo-2', 'inspo-3', 'inspo-4'];
+  const rooms = ['room-nordic', 'room-cozy', 'room-minimal', 'room-bold'];
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = roomSVG(rooms[i]);
+  });
+}
+injectInspoImages();
+
+// Update renderForYou to inject sofa SVGs after creation
+const originalRenderForYou = renderForYou;
+renderForYou = function() {
+  originalRenderForYou();
+  // After cards are rendered, inject sofa SVGs into each product-img
+  document.querySelectorAll('.product-card').forEach(card => {
+    const id = card.dataset.id;
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const imgEl = card.querySelector('.product-img');
+    if (!imgEl) return;
+    // Preserve overlay buttons
+    const overlays = imgEl.innerHTML;
+    imgEl.innerHTML = sofaSVG(p.svg) + overlays;
+    // Re-bind because innerHTML reset removed event listeners on heart-btn/compare-check
+    const heart = imgEl.querySelector('[data-action="fav"]');
+    if (heart) {
+      heart.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pid = heart.dataset.id;
+        if (state.favourites.has(pid)) state.favourites.delete(pid);
+        else state.favourites.add(pid);
+        renderForYou();
+      });
+    }
+    const cmp = imgEl.querySelector('[data-action="compare-toggle"]');
+    if (cmp) {
+      cmp.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pid = cmp.dataset.id;
+        const i = state.compareList.indexOf(pid);
+        if (i >= 0) state.compareList.splice(i, 1);
+        else if (state.compareList.length < 3) state.compareList.push(pid);
+        renderForYou();
+        renderCompareTray();
+      });
+    }
+  });
+};
+</script>
+</body>
+</html>
